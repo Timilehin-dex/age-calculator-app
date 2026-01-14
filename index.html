@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="output.css" />
+    <link
+      rel="icon"
+      type="image/png"
+      sizes="32x32"
+      href="./assets/images/favicon-32x32.png"
+    />
+    <title>Frontend Mentor | Age calculator app</title>
+    <style>
+      .attribution {
+        font-size: 11px;
+        text-align: center;
+      }
+      .attribution a {
+        color: hsl(228, 45%, 44%);
+      }
+    </style>
+  </head>
+  <body class="bg-[hsl(0,0%,94%)] font-[Poppins]">
+    <main class="grid place-content-center h-screen mx-5">
+      <main
+        class="max-w-3xl mx-auto bg-white rounded-3xl rounded-br-[100px] md:rounded-br-[140px]"
+      >
+        <section class="px-6 py-10 md:px-12 md:pt-6 md:pb-12">
+          <form
+            id="calForm"
+            action=""
+            class="relative grid grid-cols-3 md:grid-cols-4 gap-4 md:gap-7 text-lg md:text-4xl text-[hsl(0,1%,44%)] font-bold"
+            novalidate
+          >
+            <div>
+              <label
+                id="date"
+                class="uppercase text-xs md:text-sm tracking-[0.2em] md:tracking-[0.25em]"
+                for=""
+                >Day
+              </label>
+              <input
+                inputmode="numeric"
+                id="dateInput"
+                class="md:mt-1.5 text-black placeholder:text-[hsl(0,1%,44%)] placeholder:font-bold placeholder:text-lg md:placeholder:text-[32px] w-full px-4 md:px-6 py-3 border border-[hsl(0,0%,94%)] rounded-md focus:border-[hsl(259,100%,65%)] focus:outline-none"
+                type="text"
+                placeholder="DD"
+                required
+              />
+              <p
+                id="dateError"
+                class="mt-1 text-xs font-normal italic text-red-400 hidden"
+              >
+                This field is required
+              </p>
+            </div>
+            <div>
+              <label
+                id="month"
+                class="uppercase text-xs md:text-sm tracking-[0.2em] md:tracking-[0.25em]"
+                for=""
+                >Month</label
+              >
+              <input
+                inputmode="numeric"
+                id="monthInput"
+                class="md:mt-1.5 text-black placeholder:text-[hsl(0,1%,44%)] placeholder:font-bold placeholder:text-lg md:placeholder:text-[32px] w-full px-4 md:px-6 py-3 border border-[hsl(0,0%,94%)] rounded-md focus:border-[hsl(259,100%,65%)] focus:outline-none"
+                type="text"
+                placeholder="MM"
+                required
+              />
+              <p
+                id="monthError"
+                class="mt-1 text-xs font-normal italic text-red-400 hidden"
+              >
+                This field is required
+              </p>
+            </div>
+            <div>
+              <label
+                id="year"
+                class="uppercase text-xs md:text-sm tracking-[0.2em] md:tracking-[0.25em]"
+                for=""
+                >Year</label
+              >
+              <input
+                inputmode="numeric"
+                id="yearInput"
+                class="md:mt-1.5 text-black placeholder:text-[hsl(0,1%,44%)] placeholder:font-bold placeholder:text-lg md:placeholder:text-[32px] w-full px-4 md:px-6 py-3 border border-[hsl(0,0%,94%)] rounded-md focus:border-[hsl(259,100%,65%)] focus:outline-none"
+                type="text"
+                placeholder="YYYY"
+                required
+              />
+              <p
+                id="yearError"
+                class="mt-1 text-xs font-normal italic text-red-400 hidden"
+              >
+                This field is required
+              </p>
+            </div>
+
+            <button
+              type="submit"
+              class="absolute top-[180%] md:top-[135%] inset-0 flex items-center justify-center md:justify-end-safe"
+            >
+              <img
+                class="rounded-full p-4 aspect-square bg-[hsl(259,100%,65%)] hover:bg-black w-[65px] md:w-[75px] cursor-pointer"
+                src="assets/images/icon-arrow.svg"
+                alt=""
+              />
+            </button>
+          </form>
+          <hr class="my-16 md:mt-10 md:mb-6 text-[hsl(0,0%,94%)]" />
+          <div class="space-y-2">
+            <h1
+              class="text-5xl md:text-[92px] leading-none font-extrabold italic text-black"
+            >
+              <span id="ageYears" class="text-[hsl(259,100%,65%)]">--</span>
+              years
+            </h1>
+            <h1
+              class="text-5xl md:text-[92px] leading-none font-extrabold italic text-black"
+            >
+              <span id="ageMonths" class="text-[hsl(259,100%,65%)]">--</span>
+              months
+            </h1>
+            <h1
+              class="text-5xl md:text-[92px] leading-none font-extrabold italic text-black"
+            >
+              <span id="ageDays" class="text-[hsl(259,100%,65%)]">--</span> days
+            </h1>
+          </div>
+        </section>
+      </main>
+      <div class="attribution">
+        Challenge by
+        <a href="https://www.frontendmentor.io?ref=challenge" target="_blank"
+          >Frontend Mentor</a
+        >. Coded by <a href="#">Olusoyemi Oluwatimilehin</a>.
+      </div>
+    </main>
+    <script src="app.js"></script>
+    <!-- <script>
+      const form = document.getElementById("calForm");
+      let firstSubmitAttempt = false;
+
+      /* -------------------------
+     FORM SUBMIT
+  -------------------------- */
+      form.addEventListener("submit", function (e) {
+        e.preventDefault();
+        firstSubmitAttempt = true;
+
+        validateForm();
+
+        if (form.checkValidity() && !hasInvalidFields()) {
+          calculateAgeAndDisplay();
+        }
+      });
+
+      function hasInvalidFields() {
+        const inputs = ["dateInput", "monthInput", "yearInput"];
+        return inputs.some(
+          (id) => document.getElementById(id).dataset.invalid === "true"
+        );
+      }
+
+      /* -------------------------
+     LEAP YEAR + DAYS LOGIC
+  -------------------------- */
+      function isLeapYear(year) {
+        return (year % 4 === 0 && year % 100 !== 0) || year % 400 === 0;
+      }
+
+      function getDaysInMonth(month, year) {
+        const days = [
+          31,
+          isLeapYear(year) ? 29 : 28,
+          31,
+          30,
+          31,
+          30,
+          31,
+          31,
+          30,
+          31,
+          30,
+          31,
+        ];
+        return days[month - 1];
+      }
+
+      /* -------------------------
+     AGE CALCULATION
+  -------------------------- */
+      function calculateAgeAndDisplay() {
+        const day = Number(dateInput.value);
+        const month = Number(monthInput.value);
+        const year = Number(yearInput.value);
+
+        const today = new Date();
+        const birthDate = new Date(year, month - 1, day);
+
+        let years = today.getFullYear() - birthDate.getFullYear();
+        let months = today.getMonth() - birthDate.getMonth();
+        let days = today.getDate() - birthDate.getDate();
+
+        if (days < 0) {
+          months--;
+          const lastMonth = new Date(today.getFullYear(), today.getMonth(), 0);
+          days += lastMonth.getDate();
+        }
+
+        if (months < 0) {
+          years--;
+          months += 12;
+        }
+
+        animateNumber(ageYears, years, 700);
+        animateNumber(ageMonths, months, 600);
+        animateNumber(ageDays, days, 500);
+      }
+
+      /* -------------------------
+     ANIMATION
+  -------------------------- */
+      function animateNumber(el, target, duration = 600) {
+        let startTime = performance.now();
+
+        function update(currentTime) {
+          const progress = Math.min((currentTime - startTime) / duration, 1);
+          el.textContent = Math.floor(progress * target);
+
+          if (progress < 1) {
+            requestAnimationFrame(update);
+          } else {
+            el.textContent = target;
+          }
+        }
+
+        requestAnimationFrame(update);
+      }
+
+      /* -------------------------
+     VALIDATION HELPERS
+  -------------------------- */
+      function validateForm() {
+        validateField("date", "dateInput", "dateError");
+        validateField("month", "monthInput", "monthError");
+        validateField("year", "yearInput", "yearError");
+      }
+
+      function validateField(labelId, inputId, errorId) {
+        const label = document.getElementById(labelId);
+        const input = document.getElementById(inputId);
+        const error = document.getElementById(errorId);
+
+        if (!firstSubmitAttempt) return;
+
+        if (input.value.trim() === "" || input.dataset.invalid === "true") {
+          label.classList.add("text-red-500");
+          error.classList.remove("hidden");
+          input.classList.add("border-red-400");
+        } else {
+          label.classList.remove("text-red-500");
+          error.classList.add("hidden");
+          input.classList.remove("border-red-400");
+        }
+      }
+
+      /* -------------------------
+     DAY INPUT
+  -------------------------- */
+      const dateInput = document.getElementById("dateInput");
+      const monthInput = document.getElementById("monthInput");
+      const yearInput = document.getElementById("yearInput");
+
+      dateInput.addEventListener("input", () => {
+        let digits = dateInput.value.replace(/\D/g, "").slice(0, 2);
+        dateInput.value = digits;
+
+        const day = Number(digits);
+        const month = Number(monthInput.value);
+        const year = Number(yearInput.value);
+
+        let maxDays = 31;
+        if (month >= 1 && year >= 1900) {
+          maxDays = getDaysInMonth(month, year);
+        }
+
+        dateInput.dataset.invalid =
+          digits.length < 2 || day < 1 || day > maxDays ? "true" : "false";
+
+        dateError.textContent =
+          day > maxDays ? `Invalid day (1–${maxDays})` : "";
+
+        validateField("date", "dateInput", "dateError");
+      });
+
+      /* -------------------------
+     MONTH INPUT
+  -------------------------- */
+      monthInput.addEventListener("input", () => {
+        let digits = monthInput.value.replace(/\D/g, "").slice(0, 2);
+        monthInput.value = digits;
+
+        const month = Number(digits);
+        monthInput.dataset.invalid =
+          digits.length < 2 || month < 1 || month > 12 ? "true" : "false";
+
+        monthError.textContent = month > 12 ? "Invalid month (1–12)" : "";
+
+        validateField("month", "monthInput", "monthError");
+      });
+
+      /* -------------------------
+     YEAR INPUT
+  -------------------------- */
+      yearInput.addEventListener("input", () => {
+        let digits = yearInput.value.replace(/\D/g, "").slice(0, 4);
+        yearInput.value = digits;
+
+        const year = Number(digits);
+        const currentYear = new Date().getFullYear();
+
+        yearInput.dataset.invalid =
+          digits.length < 4 || year > currentYear ? "true" : "false";
+
+        yearError.textContent =
+          year > currentYear ? "Year cannot be in the future" : "";
+
+        validateField("year", "yearInput", "yearError");
+      });
+    </script> -->
+  </body>
+</html>
